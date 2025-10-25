@@ -1,0 +1,39 @@
+1. import random
+This brings in Python’s random module, which lets you generate random numbers.
+You’ll use it to pick a random point in time between two dates.
+2. import time
+This brings in Python’s time module, which helps you work with dates and times.
+It can convert date strings into timestamps (numbers) and back.
+3. def getRandomDate(startDate, endDate):
+This defines a function named getRandomDate.
+It takes two inputs: startDate and endDate, both written as strings like "1/1/2016".
+4. print("Printing random date between", startDate, "and", endDate)
+This prints a message showing the range of dates you're working with.
+5. randomGenerator = random.random()
+This creates a random number between 0.0 and 1.0.
+You’ll use this number to pick a random point between the start and end dates.
+6. dateFormat = '%m/%d/%Y'
+This tells Python how your dates are formatted:
+%m → month (01 to 12)
+%d → day (01 to 31)
+%Y → year (like 2016)
+7. startTime = time.mktime(time.strptime(startDate, dateFormat))
+time.strptime() converts your date string into a time object.
+time.mktime() turns that time object into a timestamp (a number representing seconds since 1970).
+So now startTime is a number.
+8. endTime = time.mktime(time.strptime(endDate, dateFormat))
+Same as above, but for the end date.
+9. randomTime = startTime + randomGenerator * (endTime - startTime)
+This picks a random point between the start and end timestamps.
+It works like this:
+(endTime - startTime) → total time range
+randomGenerator * (range) → random offset
+startTime + offset → random time
+10. randomDate = time.strftime(dateFormat, time.localtime(randomTime))
+time.localtime() converts the random timestamp back into a time object.
+time.strftime() turns that time object into a readable date string like "07/14/2017".
+11. return randomDate
+This sends the final random date back to wherever the function was called.
+12. print("Random Date =", getRandomDate("1/1/2016", "12/12/2018"))
+This calls the function with two dates and prints the result.
+
