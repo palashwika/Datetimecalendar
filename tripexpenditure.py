@@ -20,7 +20,7 @@ def rental_car_cost(days):
     else:
         return 40*days
     
-#Define a dunction called trip cost with argument day, money, and city
+#Define a function called trip cost with argument day, money, and city
 def trip_cost(city, days, spending_money):
     return rental_car_cost(days)+hotel_cost(days)+plan_ride_cost(city)+ spending_money
 print("Cost of car rental:", rental_car_cost(5))
